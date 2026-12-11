@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot or Cold</title>
+<style>
+  body { font-family: Verdana, Geneva, sans-serif; text-align: center; margin: 0; padding: 2rem 1rem;
+         background: #dfe9f3; color: #1b2733; transition: background .4s; }
+  h1 { font-family: Georgia, serif; }
+  .box { max-width: 420px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 1.5rem; }
+  input { font-size: 1.2rem; width: 5rem; padding: .4rem; text-align: center; }
+  button { font-size: 1rem; padding: .5rem 1rem; margin: .25rem; cursor: pointer; }
+  #msg { font-size: 1.2rem; min-height: 2rem; margin: 1rem 0; }
+  #history { list-style: none; padding: 0; }
+  a { color: #2f5d8a; }
+</style>
+</head>
+<body>
+  <h1>Hot or Cold</h1>
+  <div class="box">
+    <p>I'm thinking of a number from 1 to 100. You get 7 guesses. The background color shows how close you are.</p>
+    <input id="guess" type="number" min="1" max="100">
+    <button id="go">Guess</button>
+    <div id="msg"></div>
+    <p>Guesses left: <strong id="left">7</strong></p>
+    <ul id="history"></ul>
+    <button id="again" style="display:none">Play again</button>
+  </div>
+  <p><a href="scratch.html">&larr; Back</a></p>
+
+<script>
+  let secret, left, over;
+  const $ = id => document.getElementById(id);
+
+  function start() {
+    secret = Math.floor(Math.random() * 100) + 1;
+    left = 7; over = false;
+    $("left").textContent = left;
+    $("msg").textContent = "";
+    $("history").innerHTML = "";
+    $("again").style.display = "none";
+    $("guess").value = "";
+    document.body.style.background = "#dfe9f3";
+  }
+
+  // Closer guess = warmer color (blue -> red)
+  function colorFor(diff) {
+    const warmth = Math.max(0, 1 - diff / 50);
+    const hue = 210 - warmth * 210;
+    return "hsl(" + hue + ", 70%, 85%)";
+  }
+
+  function guess() {
+    if (over) return;
+    const n = parseInt($("guess").value, 10);
+    if (isNaN(n) || n < 1 || n > 100) { $("msg").textContent = "Enter a number from 1 to 100."; return; }
+    left--;
+    $("left").textContent = left;
+    const diff = Math.abs(n - secret);
+    const li = document.createElement("li");
+    li.textContent = n + (n < secret ? " (too low)" : n > secret ? " (too high)" : " (correct)");
+    $("history").appendChild(li);
+    document.body.style.background = colorFor(diff);
+
+    if (diff === 0) { $("msg").textContent = "You got it in " + (7 - left) + " guesses!"; over = true; }
+    else if (left === 0) { $("msg").textContent = "Out of guesses. It was " + secret + "."; over = true; }
+    else { $("msg").textContent = diff <= 5 ? "Burning hot!" : diff <= 15 ? "Warm" : diff <= 30 ? "Cool" : "Freezing"; }
+
+    if (over) $("again").style.display = "inline-block";
+    $("guess").value = ""; $("guess").focus();
+  }
+
+  $("go").onclick = guess;
+  $("guess").onkeydown = e => { if (e.key === "Enter") guess(); };
+  $("again").onclick = start;
+  start();
+</script>
+</body>
+</html>

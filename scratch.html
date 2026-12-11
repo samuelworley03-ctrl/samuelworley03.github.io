@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Hobby: Hiking</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- DIV 1: header -->
+  <div class="site-header">
+    <h1>Why I Love Hiking</h1>
+    <!-- Link back to your professional pages. Change index.html if your homepage has another name. -->
+    <p><a href="index.html">&larr; Back to my professional site</a></p>
+    <!-- On-page anchor link: jumps down to id="video" -->
+    <p><a href="#video">Jump to the video</a></p>
+  </div>
+
+  <div class="content">
+
+    <!-- DIV 2: nested lists + image -->
+    <div class="card">
+      <h2>How I Plan a Hike</h2>
+      <!-- Ordered list with unordered lists inside -->
+      <ol>
+        <li>Pick a trail
+          <ul>
+            <li>Check the distance</li>
+            <li>Check the elevation gain</li>
+          </ul>
+        </li>
+        <li>Pack my gear
+          <ul>
+            <li>Water and snacks</li>
+            <li>Sturdy shoes</li>
+            <li>Layers for changing weather</li>
+          </ul>
+        </li>
+        <li>Check the weather and go</li>
+      </ol>
+      <!-- Put your own photo at images/hobby.jpg (upload it to the images folder) -->
+      <img src="images/hobby.jpg" alt="A photo from one of my hikes">
+    </div>
+
+    <!-- DIV 3: YouTube video. Anchor target is id="video" -->
+    <div class="card" id="video">
+      <h2>Watch This</h2>
+      <div class="video-wrap">
+        <!-- Replace VIDEO_ID_HERE with the part after v= in a YouTube link.
+             Example: youtube.com/watch?v=abc123  ->  use abc123 -->
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_HERE" title="YouTube video" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- DIV 4: Tableau -->
+    <div class="card">
+      <h2>The Data</h2>
+      <!-- Go to public.tableau.com, open a viz, click Share, copy the "Embed Code",
+           and paste it here, replacing this comment. -->
+    </div>
+
+    <!-- DIV 5: app link -->
+    <div class="card">
+      <h2>Play My App</h2>
+      <p><a href="app.html">Try the Hot or Cold number game</a></p>
+    </div>
+
+  </div>
+</body>
+</html>
